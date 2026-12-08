@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andrey Kardychka</title>
+<meta name="description" content="I bought a domain. Now what? Personal site of Andrey Kardychka.">
+<meta name="author" content="Andrey Kardychka">
+<link rel="canonical" href="https://andreykardychka.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreykardychka.com/">
+<meta property="og:title" content="Andrey Kardychka">
+<meta property="og:description" content="I bought a domain. Now what?">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111110'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='40' text-anchor='middle' fill='%23f4f1ea'%3Ea%3C/text%3E%3C/svg%3E">
+
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --fg: #111110;
+    --muted: #6f6b62;
+    --line: rgba(17, 17, 16, .14);
+
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --pad-t: max(var(--pad), env(safe-area-inset-top, 0px));
+    --pad-r: max(var(--pad), env(safe-area-inset-right, 0px));
+    --pad-b: max(var(--pad), env(safe-area-inset-bottom, 0px));
+    --pad-l: max(var(--pad), env(safe-area-inset-left, 0px));
+
+    --sans: "Helvetica Neue", Helvetica, "Inter", "Segoe UI", Roboto, Arial, system-ui, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Width-based cap for the greeting; the Russian last line is longer. */
+    --fw: 18vw;
+
+    color-scheme: light;
+  }
+  :root[lang="ru"] { --fw: 13.5vw; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e0e0d;
+      --fg: #f1eee6;
+      --muted: #8d897f;
+      --line: rgba(241, 238, 230, .16);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e0e0d;
+    --fg: #f1eee6;
+    --muted: #8d897f;
+    --line: rgba(241, 238, 230, .16);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color .35s ease, color .35s ease;
+  }
+
+  /* ---------- greeting ---------- */
+
+  main {
+    display: grid;
+    align-items: center;
+    min-width: 0;
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 100%;
+    font-weight: 800;
+    /* Sized by whichever is tighter: viewport width or height. */
+    font-size: clamp(2.25rem, min(var(--fw), 24vh), 24rem);
+    font-size: clamp(2.25rem, min(var(--fw), 24dvh), 24rem);
+    line-height: .86;
+    letter-spacing: -.055em;
+    text-transform: lowercase;
+    text-wrap: balance;
+    font-kerning: normal;
+    overflow-wrap: normal;
+  }
+
+  h1 .line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  h1 .name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.045em;
+    /* Optical nudge so the italic sits flush with the lines above. */
+    margin-left: -.03em;
+    padding-bottom: .08em;
+  }
+
+  /* ---------- footer bar ---------- */
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: .8125rem;
+    letter-spacing: .01em;
+    color: var(--muted);
+    transition: border-color .35s ease, color .35s ease;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  nav a span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size .3s ease;
+  }
+
+  @media (hover: hover) {
+    nav a:hover { color: var(--fg); }
+    nav a:hover span { background-size: 100% 1px; }
+    .toggle:hover { color: var(--fg); }
+  }
+  nav a:active, .toggle:active { color: var(--fg); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-left: auto;
+  }
+
+  .lang {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  @media (hover: hover) { .lang:hover { color: var(--fg); } }
+  .lang:active { color: var(--fg); }
+
+  .toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -13px 0 0; /* align the 18px glyph with the page edge */
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+
+  .toggle i {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  }
+  :root[data-theme="dark"] .toggle i { transform: rotate(180deg); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .toggle i { transform: rotate(180deg); }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .toggle:focus-visible { border-radius: 50%; outline-offset: -4px; }
+
+  ::selection { background: var(--fg); color: var(--bg); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- small screens ---------- */
+
+  @media (max-width: 30rem) {
+    footer { gap: 0 1rem; }
+    nav ul { gap: 0 1.125rem; }
+  }
+
+  /* Short landscape phones: keep everything on one screen. */
+  @media (max-height: 26rem) {
+    h1 { font-size: clamp(2rem, min(var(--fw), 21vh), 24rem); }
+    @supports (height: 1dvh) {
+      h1 { font-size: clamp(2rem, min(var(--fw), 21dvh), 24rem); }
+    }
+    footer { margin-top: .25rem; padding-top: 0; }
+  }
+
+  /* ---------- motion ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 .line {
+      opacity: 0;
+      transform: translateY(.18em);
+      animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+    h1 .line:nth-child(2) { animation-delay: .09s; }
+    h1 .line:nth-child(3) { animation-delay: .18s; }
+    footer { opacity: 0; animation: fade .8s ease .45s forwards; }
+
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes fade { to { opacity: 1; } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  @media print {
+    .toggle { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <h1 id="greeting" aria-label="I bought a domain. Now what?">
+    <span class="line" aria-hidden="true">i bought</span>
+    <span class="line" aria-hidden="true">a domain.</span>
+    <span class="line name" aria-hidden="true">now what</span>
+  </h1>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <ul>
+      <li><a href="https://www.linkedin.com/in/andrey-kardychka-672409266/" rel="me noopener"><span>linkedin</span></a></li>
+      <li><a href="mailto:me@andreykardychka.com"><span>me@andreykardychka.com</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <button class="lang" id="lang-toggle" type="button" lang="ru" aria-label="Переключить на русский">ru</button>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+      <i aria-hidden="true"></i>
+    </button>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function current() {
+      return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
+    }
+
+    function sync() {
+      var dark = current() === 'dark';
+      if (meta) meta.setAttribute('content', dark ? '#0e0e0d' : '#f4f1ea');
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-pressed', String(dark));
+    }
+
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
+    });
+
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+      else if (mq.addListener) mq.addListener(sync);
+    }
+
+    sync();
+
+    // ---------- language ----------
+
+    var copy = {
+      en: { lines: ['i bought', 'a domain.', 'now what'], label: 'I bought a domain. Now what?',
+            other: 'ru', otherLabel: 'Переключить на русский' },
+      ru: { lines: ['я купил', 'домен.', 'и что теперь'], label: 'Я купил домен. И что теперь?',
+            other: 'en', otherLabel: 'Switch to English' }
+    };
+    var h1 = document.getElementById('greeting');
+    var lines = h1.querySelectorAll('.line');
+    var langBtn = document.getElementById('lang-toggle');
+
+    // Safety net: shrink the greeting if a fallback font makes a line too wide.
+    function fit() {
+      h1.style.fontSize = '';
+      var avail = h1.parentNode.clientWidth, need = h1.scrollWidth;
+      if (need > avail) {
+        h1.style.fontSize = (parseFloat(getComputedStyle(h1).fontSize) * avail / need * .98) + 'px';
+      }
+    }
+
+    function setLang(l) {
+      var c = copy[l];
+      root.lang = l;
+      for (var i = 0; i < lines.length; i++) lines[i].textContent = c.lines[i];
+      h1.setAttribute('aria-label', c.label);
+      langBtn.textContent = c.other;
+      langBtn.lang = c.other;
+      langBtn.setAttribute('aria-label', c.otherLabel);
+      fit();
+    }
+
+    var lang = null;
+    try { lang = localStorage.getItem('lang'); } catch (e) {}
+    if (!copy[lang]) lang = /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    setLang(lang);
+
+    langBtn.addEventListener('click', function () {
+      lang = copy[lang].other;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      setLang(lang);
+    });
+
+    window.addEventListener('resize', fit);
+  })();
+</script>
+
+</body>
+</html>
